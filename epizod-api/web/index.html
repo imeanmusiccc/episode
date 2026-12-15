@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Эпизод — сериалы, рейтинги и рецензии</title>
+    <style>
+      html {
+        background: #0e0d11;
+      }
+      #startup {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        color: #ff9ace;
+        background: #0e0d11;
+        font:
+          600 16px system-ui,
+          sans-serif;
+      }
+      #startup img {
+        width: 64px;
+        height: 48px;
+      }
+      #startup a {
+        color: #f5eef2;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        animation: showRetry 0s 10s backwards;
+      }
+      @keyframes showRetry {
+        from {
+          visibility: hidden;
+        }
+        to {
+          visibility: visible;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #startup img {
+          animation: bootLogo 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes bootLogo {
+          from {
+            transform: rotate(-6deg);
+            opacity: 0.62;
+          }
+          to {
+            transform: rotate(6deg);
+            opacity: 1;
+          }
+        }
+      }
+    </style>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="account.js"></script>
+    <script defer src="intro.js"></script>
+    <link rel="stylesheet" href="/studio.css" />
+    <script defer src="/collections.js"></script>
+    <script defer src="show.js"></script>
+    <script defer src="community.js"></script>
+    <script defer src="credits.js"></script>
+    <script defer src="discovery.js"></script>
+    <script defer src="routes.js"></script>
+    <script defer src="diary.js"></script>
+    <script defer src="network.js"></script>
+    <script defer src="catalog-index.js"></script>
+    <script defer src="online.js"></script>
+    <script defer src="artwork.js"></script>
+    <script defer src="posters.js"></script>
+    <script defer src="personal.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="/refine.css" />
+    <link rel="stylesheet" href="/community.css" />
+    <link rel="stylesheet" href="/edition.css" />
+    <link rel="stylesheet" href="/social.css" />
+    <link rel="stylesheet" href="/photo.css" />
+    <link rel="stylesheet" href="/navigation.css" />
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div id="startup" role="status">
+        <img src="/icon.svg" width="64" height="48" alt="" /><span
+          >Загружаем Эпизод…</span
+        ><a href="">Обновить страницу</a>
+      </div>
+    </main>
+    <footer></footer>
+    <aside hidden></aside>
+    <dialog></dialog>
+    <dialog id="posterView"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

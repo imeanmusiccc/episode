@@ -1,0 +1,10 @@
+/.openai/
+/dist/
+/web/img/
+/web/*.ttf
+/node_modules/
+.env*
+*.sqlite*
+.venv/
+__pycache__/
+

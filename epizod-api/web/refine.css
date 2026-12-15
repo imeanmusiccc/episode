@@ -1,0 +1,605 @@
+.primaryauth {
+  display: flex;
+  width: 100%;
+  margin: 24px 0 15px;
+  padding: 16px 10px;
+  background: #ff9ace;
+  color: #240e1a;
+  border-radius: 32px;
+  font-size: 16px;
+}
+.primaryauth:hover {
+  color: #240e1a;
+  background: #ffc6e0;
+}
+#authintro {
+  color: var(--fade);
+  font-weight: 400;
+}
+.accesspage .entrytabs {
+  background: transparent;
+  padding: 0;
+  border: none;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.entrytabs a {
+  font-size: 15px;
+  padding: 9px 0;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.accesspage .guest {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+.accesspage .entryform {
+  margin: auto;
+}
+.accesspage form[hidden],
+.accesspage .entrytabs[hidden] {
+  display: none;
+}
+.cardlink {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+}
+.cardlink .name {
+  display: block;
+  color: var(--ink);
+}
+.cardlink:hover .name {
+  color: var(--purple);
+}
+.cardlink:hover .poster img {
+  transform: scale(1.05);
+}
+.cardlink .poster {
+  display: block;
+  position: relative;
+}
+.personalTag {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  padding: 5px 8px;
+  background: #140e19e6;
+  color: #ffb5da;
+  border-radius: 7px;
+  font: 600 12px Golos;
+}
+.homeedit .collections {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.homeedit .collection {
+  min-height: clamp(195px, 21vw, 330px);
+}
+dialog:has(.taste) {
+  width: min(980px, 95vw);
+  padding: 0;
+  background: #17151c;
+  max-height: 91dvh;
+  scrollbar-color: #514553 transparent;
+}
+dialog:has(.taste) > .x,
+dialog:has(.showbody) > .x {
+  z-index: 6;
+  background: #2c2932;
+  margin: 0;
+}
+.tastehead,
+.tastefoot {
+  position: sticky;
+  z-index: 4;
+  background: #17151cf7;
+  backdrop-filter: blur(16px);
+  padding: 22px 30px;
+}
+.tastehead {
+  top: 0;
+  padding-top: 30px;
+  border-bottom: 1px solid #ffffff0f;
+}
+.tastehead p {
+  font-size: 15px;
+  color: var(--fade);
+  margin: 8px 0 15px;
+}
+.tastecontrols,
+.tastefoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tastecontrols .field {
+  padding: 11px 15px;
+  min-width: 0;
+  background: #24222b;
+}
+.tastegrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 21px 14px;
+  padding: 18px 30px;
+}
+.tastegrid article {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 35px;
+  align-items: center;
+}
+.tastegrid > p {
+  grid-column: 1/-1;
+}
+.tasteposter {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.tasteposter img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 13px;
+  background: #27222c;
+}
+.tasteposter[aria-pressed="true"] img {
+  outline: 3px solid var(--purple);
+  outline-offset: -3px;
+  filter: brightness(0.85);
+}
+.tasteposter[aria-pressed="true"] .tick {
+  background: var(--purple);
+  color: #281222;
+  border-color: transparent;
+}
+.tasteposter .tick {
+  width: 31px;
+  height: 31px;
+  font-size: 21px;
+  font-weight: 400;
+}
+.tasteposter b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+}
+.tastegrid .quickscore {
+  font-weight: 600;
+  min-width: 0;
+  height: 32px;
+  padding: 5px 26px 5px 10px;
+  border-radius: 10px;
+  color: var(--purple);
+}
+.tastefoot {
+  bottom: 0;
+  border-top: 1px solid #ffffff15;
+  padding-block: 16px;
+}
+.tastefoot span {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--fade);
+}
+.tastefoot .solid {
+  min-width: 140px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+dialog:has(.showbody) {
+  padding: 0;
+  width: min(760px, 94vw);
+  background: #18161d;
+  scrollbar-color: #514553 transparent;
+  scroll-padding-top: 72px;
+}
+.showbody {
+  padding: 30px;
+}
+.showhead {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-right: 25px;
+}
+.showhead > img {
+  width: 100%;
+  border-radius: 14px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+.showhead h2 {
+  padding: 0;
+  font-size: clamp(24px, 2.4vw, 36px);
+  overflow-wrap: anywhere;
+  line-height: 1.16;
+}
+.showhead .sub {
+  margin: 12px 0 18px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.showactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.showactions .circle {
+  width: 43px;
+  height: 43px;
+}
+.showactions .saved {
+  background: #ff9ace;
+  color: #231322;
+}
+.showtabs {
+  margin: 20px -30px 0;
+  position: sticky;
+  top: 0;
+  display: flex;
+  background: #18161df7;
+  backdrop-filter: blur(16px);
+  padding: 0 30px;
+  gap: 26px;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+}
+.showtabs button {
+  border-bottom: 3px solid transparent;
+  color: var(--fade);
+  padding: 16px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.showtabs .on {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+#showpanel {
+  padding-top: 22px;
+}
+.scorebox {
+  background: #26222e;
+  padding: 16px 18px;
+  border-radius: 17px;
+}
+.scorebox .rates {
+  margin: 12px 0 0;
+  gap: 5px;
+}
+.scorebox .rates button {
+  background: #38333f;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.scorebox .rates button.on,
+.scorebox .rates button:hover {
+  background: #ff9ace;
+  color: #261022;
+}
+.scorebox .text {
+  font-size: 13px;
+}
+.synopsis {
+  padding: 20px 0;
+  font-weight: 400;
+}
+.synopsis .sub {
+  margin-top: 10px;
+}
+.overviewprogress {
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.overviewprogress progress {
+  display: block;
+}
+.seasonNav {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.seasonNav select {
+  font-size: 16px;
+  font-weight: 700;
+  background-color: #292631;
+}
+.seasonScore,
+.trendGraph {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+summary span {
+  float: right;
+  color: var(--purple);
+  font-size: 14px;
+}
+.seasonScore .scorebox {
+  margin-top: 12px;
+}
+.episodeBar,
+.episodeTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.episodeLine {
+  border-bottom: 1px solid #ffffff13;
+  scroll-margin-block: 14px;
+}
+.episodeTitle {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 21px 0;
+  font-weight: 500;
+  text-align: left;
+}
+.episodeTitle .epno {
+  color: var(--fade);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.epname {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.episodeBar .mark {
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  min-height: 0;
+  flex: none;
+}
+.episodeBar .mark svg,
+.mineScore svg {
+  width: 17px;
+  height: 17px;
+}
+.mineScore {
+  min-width: 70px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--purple);
+}
+.episodeLine.expanded .epname {
+  color: var(--purple);
+}
+.episodeLine .scorebox {
+  margin: 0 0 14px;
+}
+.showbody .graph {
+  height: 125px;
+}
+.showbody .graph button {
+  min-width: 32px;
+}
+.showbody .graph button:hover {
+  color: #211821;
+}
+@media (max-width: 860px) {
+  .tastegrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 690px) {
+  .homeedit .collections {
+    grid-template-columns: 1fr;
+  }
+  dialog:has(.showbody),
+  dialog:has(.taste) {
+    width: 100%;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+  .showbody {
+    padding: 20px 16px 30px;
+  }
+  .showhead {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 14px;
+    padding-right: 0;
+  }
+  .showhead h2 {
+    font-size: 20px;
+    padding-right: 33px;
+  }
+  .showhead .sub {
+    font-size: 13px;
+    margin: 6px 0 11px;
+  }
+  .showactions {
+    gap: 6px;
+  }
+  .showactions .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .showactions .pill {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .showtabs {
+    margin: 15px -16px 0;
+    padding: 0 16px;
+    gap: 21px;
+  }
+  .showtabs button {
+    font-size: 15px;
+  }
+  .episodeBar,
+  .episodeTitle {
+    gap: 8px;
+  }
+  .epname {
+    font-size: 14px;
+  }
+  .episodeTitle .epno {
+    font-size: 12px;
+  }
+  .mineScore {
+    min-width: 54px;
+    font-size: 12px;
+  }
+  .scorebox {
+    padding: 12px;
+  }
+  .scorebox .rates {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .scorebox .rates button {
+    font-size: 15px;
+    min-height: 39px;
+  }
+  .tastegrid {
+    padding: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .tastehead {
+    padding: 23px 15px 13px;
+  }
+  .tastehead h2 {
+    font-size: 21px;
+  }
+  .tastehead p {
+    font-size: 14px;
+  }
+  .tastecontrols {
+    gap: 8px;
+  }
+  .tastecontrols .field {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .tastecontrols .pill {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .tasteposter b {
+    font-size: 14px;
+  }
+  .tasteposter .tick {
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+  }
+  .tastefoot {
+    padding: 12px 15px calc(13px + env(safe-area-inset-bottom));
+  }
+  .tastefoot .solid {
+    min-width: 90px;
+  }
+  .tastefoot span {
+    font-size: 13px;
+  }
+  .tastegrid .quickscore {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .tastegrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .showactions .pill {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .showhead {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+}
+.primaryauth {
+  justify-content: center;
+  align-items: center;
+  font-weight: 650;
+}
+dialog:has(.taste) > .x,
+dialog:has(.showbody) > .x {
+  position: sticky;
+  top: 10px;
+  float: right;
+  margin: 10px 12px -46px 0;
+}
+.tastehead h2 {
+  padding-right: 40px;
+}
+.showbody .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.showbody .wrap {
+  flex-wrap: wrap;
+}
+.showtabs {
+  padding-right: 54px;
+}
+@media (max-width: 370px) {
+  .showtabs {
+    gap: 12px;
+  }
+  .showtabs button {
+    font-size: 14px;
+  }
+  .tastefoot {
+    gap: 7px;
+  }
+}
+.nickauth,
+.nickswitch,
+.accesspage .entrytabs a {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  font-weight: 600;
+}
+.nickauth {
+  padding: 14px 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 32px;
+  font-size: 16px;
+}
+.nickauth:hover {
+  background: #ffffff10;
+}
+.nickswitch {
+  color: var(--purple);
+  margin: 18px auto 6px;
+  font-size: 15px;
+}
+.accesspage .entrytabs a {
+  font-size: 14px;
+  color: var(--fade);
+}
+.entryform .guest {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.entryform .formstatus:empty {
+  display: none;
+}

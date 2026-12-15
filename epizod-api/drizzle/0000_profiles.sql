@@ -1,0 +1,5 @@
+CREATE TABLE profiles (
+  owner TEXT PRIMARY KEY NOT NULL,
+  revision INTEGER DEFAULT 1 NOT NULL,
+  library TEXT NOT NULL
+);

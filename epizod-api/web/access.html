@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Создать аккаунт · Эпизод</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/entrance.css" />
+    <script defer src="/access.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/?guest=1" aria-label="На главную"
+        ><img src="/icon.svg" alt="" />эпизод</a
+      >
+      <section id="panel">
+        <nav aria-label="Аккаунт">
+          <a href="/login">Вход</a><a href="/register">Регистрация</a>
+        </nav>
+        <p id="resume" hidden>
+          Ты уже вошёл в Эпизод. <a href="/">Вернуться в свой аккаунт</a>
+        </p>
+        <h1>Создать аккаунт</h1>
+        <p id="intro">
+          После регистрации выберешь сериалы, которые уже смотрел.
+        </p>
+        <form method="post">
+          <label id="identity"
+            ><span>Ник</span
+            ><input
+              name="user"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="254"
+              required
+          /></label>
+          <label hidden id="name"
+            >Имя профиля<input
+              name="display"
+              maxlength="32"
+              autocomplete="nickname"
+          /></label>
+          <label hidden id="recovery"
+            >Резервный код<input
+              name="code"
+              spellcheck="false"
+              autocapitalize="none"
+              autocomplete="off"
+              maxlength="48"
+          /></label>
+          <label id="pass"
+            ><span>Пароль</span
+            ><span class="input"
+              ><input
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                maxlength="256" /><button
+                type="button"
+                class="eye"
+                aria-label="Показать пароль"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                >
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3.1" />
+                  <path class="slash" d="M4 3l16 18" />
+                </svg></button></span
+          ></label>
+          <label hidden class="check" id="discoverable"
+            ><input type="checkbox" name="discoverable" />Создать публичный
+            профиль с этим ником</label
+          >
+          <a id="forgot" hidden class="small" href="/login?recover=1"
+            >Не помню пароль</a
+          >
+          <label class="check" hidden id="import"
+            ><input type="checkbox" name="transfer" />Перенести мою библиотеку
+            из ChatGPT</label
+          >
+          <p id="status" role="status"></p>
+          <button class="primary" type="submit">Создать аккаунт</button>
+        </form>
+        <div id="alternate">
+          <div class="or">или</div>
+          <a
+            class="chat"
+            href="/signin-with-chatgpt?return_to=%2F%3Fwelcome%3D1"
+            target="_top"
+            >Продолжить с ChatGPT</a
+          >
+          <p class="hint">При первом входе профиль создастся автоматически.</p>
+        </div>
+        <a class="small" id="mail" href="/register?email=1" hidden
+          >Зарегистрироваться по почте</a
+        >
+      </section>
+      <section hidden id="backup">
+        <h1>Сохрани код</h1>
+        <p>
+          Он поможет вернуть доступ, если забудешь пароль. Код можно
+          использовать один раз. Храни его в менеджере паролей.
+        </p>
+        <output></output>
+        <button type="button" id="copy" class="chat">Скопировать код</button>
+        <a class="primary" id="done" href="/?welcome=1">Выбрать сериалы</a>
+      </section>
+      <a href="/?guest=1#catalog" class="guest">Смотреть каталог без входа</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1190 @@
+/* A single active destination in the main menu. */
+header nav button svg {
+  display: none;
+}
+header nav button[aria-current="page"] {
+  background: var(--purple);
+  color: var(--bg);
+}
+header .alertBell.current {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+header nav button {
+  white-space: nowrap;
+}
+.librarySection,
+.personalSection,
+.catalogSection,
+.feedPage,
+.diaryContent {
+  margin-top: 0;
+}
+.libraryHeader,
+.personalSection,
+.feedPage,
+.catalogSection {
+  padding-top: clamp(12px, 1.8vw, 26px);
+}
+.sectionHead,
+.identity {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 14px;
+}
+.sectionHead h1,
+.identity h1,
+.feedPage h1 {
+  line-height: 1.13;
+  margin: 0;
+}
+.sectionHead .actions,
+.identityActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.sectionHead .pill,
+.personalTools .pill,
+.identityActions .pill,
+.watchingActions .pill {
+  gap: 7px;
+  min-height: 42px;
+}
+.sectionHead .pill svg,
+.personalTools .pill svg,
+.identityActions .pill svg,
+.watchingActions .pill svg,
+.quietFeed .pill svg,
+.reviewEntry .text svg {
+  width: 18px;
+  height: 18px;
+}
+.sectionLinks {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(18px, 2.4vw, 36px);
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 28px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 6px;
+}
+.sectionLinks::-webkit-scrollbar {
+  display: none;
+}
+.sectionLinks a {
+  position: relative;
+  color: var(--fade);
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 11px 0 16px;
+  gap: 8px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-size: clamp(15px, 1.18vw, 18px);
+}
+.sectionLinks a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.sectionLinks a[aria-current],
+.sectionLinks a:hover {
+  color: var(--ink);
+}
+.sectionLinks a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--purple);
+  border-radius: 8px 8px 0 0;
+}
+.sectionLinks a span {
+  font-size: 0.77em;
+  font-weight: 600;
+  line-height: 1.45;
+  min-width: 21px;
+  padding: 0.05em 0.37em;
+  background: #ffffff0d;
+  color: var(--fade);
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.sectionLinks a[aria-current] span {
+  background: #ff9bcc20;
+  color: var(--purple);
+}
+.personalTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.personalTools select,
+.feedFilters select {
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  background-color: var(--paper);
+  padding-right: 36px;
+  font-size: 14px;
+}
+.personalSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 500px;
+  min-width: 180px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: #ffffff05;
+  color: var(--fade);
+  padding-inline: 16px;
+}
+.personalSearch:focus-within {
+  border-color: var(--purple);
+}
+.personalSearch svg {
+  width: 18px;
+}
+.personalSearch input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  outline: 0;
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  color: var(--ink);
+}
+.personalSearch input::placeholder {
+  color: var(--fade);
+}
+.personalTools .personalSearch + .pill {
+  margin-left: auto;
+}
+.notFound {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--fade);
+  padding: 36px 0;
+}
+.invite {
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 60%, #44273d99, transparent 58%),
+    linear-gradient(112deg, #1d1b25, #211c27 65%, #21171f);
+  border: 1px solid #ffffff0f;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: clamp(284px, 24vw, 365px);
+  align-items: center;
+  gap: 20px;
+  isolation: isolate;
+  padding: 36px clamp(32px, 4.4vw, 72px);
+  position: relative;
+}
+.invite h2 {
+  max-width: 19em;
+  line-height: 1.18;
+  font-size: clamp(22px, 2.2vw, 34px);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.invite p,
+.quietFeed p,
+.noScores p {
+  font-size: 16px;
+  line-height: 1.52;
+  color: #c5becb;
+  max-width: 410px;
+  font-weight: 400;
+  margin: 13px 0 22px;
+}
+.invite .solid,
+.quietFeed .solid {
+  min-height: 45px;
+  padding: 12px 23px;
+  font-size: 15px;
+}
+.artStack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  pointer-events: none;
+}
+.artStack img {
+  position: absolute;
+  width: clamp(120px, 13.4vw, 205px);
+  aspect-ratio: 2/3;
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow:
+    0 12px 36px #0008,
+    0 0 0 1px #ffffff18;
+}
+.artStack img:nth-child(1) {
+  transform: translate(-68%, 10%) rotate(-12deg);
+}
+.artStack img:nth-child(2) {
+  z-index: 2;
+  transform: translateY(-2%) rotate(-1deg);
+}
+.artStack img:nth-child(3) {
+  transform: translate(68%, 10%) rotate(12deg);
+}
+/* In-progress series show the exact next episode and an explicit action. */
+.watchingList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.watchingRow,
+.reviewEntry {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+}
+.watchingImage {
+  align-self: start;
+  grid-row: span 2;
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.watchingImage img {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+}
+.personalTitle {
+  font-size: clamp(18px, 1.5vw, 23px);
+  text-align: left;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.038em;
+  line-height: 1.2;
+}
+.watchingInfo p {
+  display: block;
+  color: var(--fade);
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 7px 0 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.track progress {
+  width: 100%;
+  min-width: 0;
+  height: 5px;
+  margin: 0;
+}
+.track small {
+  white-space: nowrap;
+  color: var(--fade);
+  font-size: 13px;
+}
+.watchingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.watchingActions .pill {
+  font-size: 14px;
+  padding: 9px 14px;
+  min-height: 40px;
+}
+.diaryContent {
+  padding: 0;
+}
+.diaryHead {
+  margin: 28px 0 20px;
+}
+.diaryContent .diaryIntro {
+  margin-top: 15px;
+}
+/* Profile */
+.identity {
+  gap: 18px;
+  padding: 0 0 4px;
+}
+.identityMain {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.identityMain > div:last-child {
+  min-width: 0;
+}
+.identityBadge {
+  width: clamp(76px, 7vw, 110px);
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--purple);
+  color: #231427;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.identityBadge svg {
+  width: 74%;
+  height: 74%;
+}
+.identity h1 {
+  font-size: clamp(26px, 2.55vw, 42px);
+  overflow-wrap: anywhere;
+}
+.identityDesc {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fade);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.identity .relations {
+  margin: 8px 0 0;
+  gap: 18px;
+}
+.identity .relations:empty {
+  display: none;
+}
+.identity .statLink {
+  font-size: 14px;
+}
+.profileOverview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(288px, 1fr);
+  gap: 22px;
+}
+.pinBlock .invite {
+  min-height: 292px;
+  height: 100%;
+  padding: 28px clamp(22px, 2.7vw, 44px);
+  gap: 14px;
+  grid-template-columns: 1.12fr 1fr;
+}
+.pinBlock .invite h2,
+.pinBlock h2 {
+  font-size: clamp(20px, 1.8vw, 30px);
+}
+.pinBlock .artStack img {
+  width: clamp(88px, 9vw, 145px);
+}
+.pinBlock .topFour {
+  margin: 0;
+  max-width: none;
+}
+.pinBlock .head {
+  margin: 8px 0 20px;
+}
+.distribution {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  align-self: start;
+  padding: 25px 26px;
+  min-height: 292px;
+}
+.distribution h3 {
+  font-size: 19px;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.distribution strong {
+  font: 800 21px Unbounded;
+  letter-spacing: -0.04em;
+  color: var(--purple);
+}
+.distribution strong small {
+  font: 500 14px Golos;
+  color: var(--fade);
+}
+.distribution .head {
+  margin: 0;
+  flex-direction: row;
+  align-items: center;
+}
+.distribution .chartBars {
+  min-height: 155px;
+  margin-bottom: 22px;
+}
+.distribution .chartBars small {
+  font-size: 12px;
+}
+.noScores {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 204px;
+}
+.noScores svg {
+  width: 38px;
+  height: 38px;
+  color: var(--purple);
+}
+.noScores p {
+  max-width: 270px;
+  margin: 14px 0 16px;
+}
+.personalRecords {
+  border-top: 1px solid var(--line);
+}
+.ratingRow {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) max-content 22px;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 6px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+}
+.ratingRow:hover {
+  background: #ffffff04;
+}
+.ratingRow img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.ratingRow > svg {
+  color: var(--fade);
+  width: 19px;
+}
+.ratingName {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.ratingName b {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.ratingName small,
+.myValue small,
+.reviewEntry small {
+  color: var(--fade);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.myValue {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.myValue svg {
+  margin-right: 4px;
+  color: var(--purple);
+  width: 18px;
+  height: 18px;
+}
+.reviewEntry {
+  border: none;
+  align-items: start;
+  background: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 24px 0;
+}
+.reviewEntry .watchingImage {
+  grid-row: auto;
+}
+.reviewEntryHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.reviewEntry .viewerText {
+  max-width: 78ch;
+  margin: 15px 0 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.reviewEntry .actions {
+  gap: 20px;
+  margin-top: 16px;
+}
+.settingsPanel {
+  display: grid;
+  gap: 18px;
+}
+.settingsPanel h2 {
+  margin-right: 40px;
+}
+.settingsRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.settingsPanel .accountline {
+  margin: 0;
+  padding: 17px 0 0;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+}
+.settingsPanel .accountline .text {
+  font-size: 16px;
+}
+.settingsPanel .accountline [data-a="logout"] {
+  color: #ffa59a;
+}
+.settingsPanel .mailstate:empty {
+  display: none;
+}
+/* A reading column for other viewers' posts. */
+.feedPage {
+  width: min(100%, 890px);
+  margin-inline: auto;
+}
+.feedFilters {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 23px;
+}
+.feedFilters .sectionLinks {
+  border: 0;
+  margin: 0;
+  gap: clamp(16px, 2vw, 28px);
+}
+.feedFilters select {
+  font-size: 14px;
+  height: 38px;
+  margin-bottom: 9px;
+  padding-block: 6px;
+}
+.feedPage .feedPost {
+  border-color: #ffffff12;
+  padding: 25px 29px;
+}
+.quietFeed {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(48px, 6.1vw, 96px) 25px;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at center top, #45263776, transparent 67%), #191820;
+  border: 1px solid #ffffff0c;
+}
+.quietFeed h2 {
+  font-size: clamp(21px, 2.1vw, 30px);
+}
+.quietFeed p {
+  max-width: 415px;
+  margin-top: 12px;
+}
+.conversationArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  margin-bottom: 23px;
+}
+.conversationArt svg:first-child {
+  width: 66px;
+  height: 66px;
+  transform: rotate(-10deg);
+  stroke-width: 1.5;
+}
+.conversationArt svg:last-child {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  top: -7px;
+  right: -18px;
+}
+.backToProfile {
+  margin-bottom: 16px;
+}
+.feedPage h1 + #feedBody {
+  margin-top: 30px;
+}
+#feedBody .retryPosts {
+  margin: 0 auto;
+  display: flex;
+}
+@media (min-width: 1121px) and (max-width: 1280px) {
+  header .search {
+    width: 179px;
+  }
+  header nav button {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 691px) and (max-width: 935px) {
+  header nav button {
+    font-size: 13px;
+    padding: 10px 7px;
+  }
+  header .tools {
+    gap: 4px;
+  }
+  header {
+    gap: 6px;
+  }
+  header .logo {
+    font-size: 18px;
+  }
+}
+@media (min-width: 691px) and (max-width: 789px) {
+  header nav button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  header .logo {
+    font-size: 16px;
+  }
+  header .accountbtn {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  header .tools > .circle,
+  header .tools > .search,
+  header .tools > .logNow {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 1110px) {
+  .watchingList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profileOverview {
+    grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+    gap: 15px;
+  }
+  .pinBlock .invite {
+    grid-template-columns: 1fr 0.75fr;
+  }
+  .pinBlock .artStack img {
+    width: 7.7vw;
+  }
+  .pinBlock .invite p {
+    font-size: 15px;
+  }
+  .distribution {
+    padding: 22px 18px;
+  }
+}
+@media (max-width: 890px) {
+  .profileOverview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pinBlock .invite {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .pinBlock .artStack img {
+    width: 14vw;
+  }
+  .artStack img {
+    width: 15vw;
+  }
+  .distribution {
+    min-height: unset;
+  }
+  .noScores {
+    min-height: unset;
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 20px;
+  }
+  .noScores p {
+    max-width: unset;
+    margin: 0;
+  }
+  .noScores svg {
+    display: none;
+  }
+  .identity {
+    gap: 15px;
+  }
+  .identityMain {
+    gap: 16px;
+  }
+  .sectionLinks {
+    gap: 20px;
+  }
+  .personalTools {
+    gap: 8px;
+  }
+  .feedFilters {
+    flex-wrap: wrap;
+    border-bottom: 0;
+    gap: 12px;
+  }
+  .feedFilters .sectionLinks {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .feedFilters select {
+    margin: 0;
+  }
+}
+@media (max-width: 690px) {
+  header nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.86fr 1.28fr 1fr;
+    gap: 2px;
+    box-shadow: 0 4px 26px #0009;
+    border-radius: 24px;
+    left: 2%;
+    width: 96%;
+    padding: 5px;
+    background: #1f1e26f5;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  header nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.14;
+    border-radius: 18px;
+    min-height: 52px;
+    font-weight: 600;
+    padding: 7px 1px;
+    letter-spacing: -0.02em;
+    font-size: clamp(10px, 2.95vw, 13px);
+  }
+  header nav button svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.85;
+  }
+  header nav button[aria-current="page"] {
+    background: #ff9bcc18;
+    color: var(--purple);
+  }
+  .libraryHeader,
+  .personalSection,
+  .catalogSection,
+  .feedPage {
+    padding-top: 12px;
+  }
+  .sectionHead {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+  .sectionHead h1,
+  .identity h1,
+  .feedPage h1 {
+    font-size: clamp(23px, 6.2vw, 32px);
+  }
+  .sectionHead .pill,
+  .personalTools .pill,
+  .identityActions .pill {
+    font-size: 13px;
+    padding: 9px 13px;
+    min-height: 39px;
+  }
+  .sectionLinks,
+  .feedFilters .sectionLinks {
+    gap: 16px;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+  .sectionLinks a {
+    font-size: 14px;
+    gap: 4px;
+    padding-block: 9px 13px;
+    min-height: 44px;
+  }
+  .sectionLinks a span {
+    font-size: 11px;
+    min-width: 17px;
+  }
+  .catalogSection .sectionLinks {
+    justify-content: flex-start;
+    gap: 24px;
+  }
+  .libraryHeader .sectionLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 0;
+    gap: 7px;
+    overflow: visible;
+  }
+  .libraryHeader .sectionLinks a {
+    justify-content: space-between;
+    gap: 3px;
+    background: #ffffff06;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    min-height: 43px;
+    white-space: normal;
+    font-size: 14px;
+  }
+  .libraryHeader .sectionLinks a[aria-current] {
+    background: #ff9bcc13;
+    border-color: #ff9bcc65;
+    color: var(--purple);
+  }
+  .libraryHeader .sectionLinks a[aria-current]::after {
+    display: none;
+  }
+  .libraryHeader .sectionLinks a span {
+    min-width: 19px;
+  }
+  .personalTools {
+    margin-bottom: 18px;
+  }
+  .personalSearch {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+  .personalSearch input {
+    font-size: 16px;
+  }
+  .personalTools select {
+    flex: 1;
+    padding-left: 13px;
+    font-size: 13px;
+  }
+  .personalTools .personalSearch + .pill {
+    margin-left: 0;
+  }
+  .watchingRow,
+  .reviewEntry {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px 15px;
+    padding: 14px;
+    border-radius: 17px;
+  }
+  .watchingRow .watchingImage {
+    grid-row: auto;
+  }
+  .watchingActions {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .watchingActions .pill {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .watchingInfo p {
+    white-space: normal;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .track {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .track small {
+    font-size: 12px;
+  }
+  .reviewEntry {
+    grid-template-columns: 66px minmax(0, 1fr);
+    padding: 19px 0;
+    border-radius: 0;
+  }
+  .reviewEntry .viewerText {
+    font-size: 15px;
+  }
+  .identity {
+    margin-bottom: 18px;
+    gap: 13px;
+  }
+  .identityDesc {
+    font-size: 13px;
+  }
+  .identityBadge {
+    width: 62px;
+  }
+  .identityMain {
+    gap: 14px;
+  }
+  .identityActions {
+    gap: 7px;
+  }
+  .identity .statLink {
+    font-size: 12px;
+  }
+  .identity .relations {
+    gap: 12px;
+  }
+  .pinBlock .invite,
+  .invite {
+    min-height: 300px;
+    padding: 24px;
+    gap: 18px;
+    grid-template-columns: 1.1fr 1fr;
+    border-radius: 20px;
+  }
+  .pinBlock .invite h2,
+  .invite h2 {
+    font-size: 21px;
+  }
+  .invite p,
+  .quietFeed p {
+    font-size: 15px;
+  }
+  .ratingRow {
+    grid-template-columns: 43px minmax(0, 1fr) max-content 16px;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .ratingName b {
+    font-size: 16px;
+  }
+  .ratingName small,
+  .myValue small {
+    font-size: 12px;
+  }
+  .myValue {
+    font-size: 16px;
+  }
+  .myValue svg {
+    width: 15px;
+    margin-right: 1px;
+  }
+  .personalSection > .sectionLinks,
+  .feedFilters .sectionLinks {
+    width: 100%;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .personalSection > .sectionLinks a,
+  .feedFilters .sectionLinks a {
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
+  .feedFilters .sectionLinks {
+    margin: 0;
+  }
+  .feedFilters {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .feedPage .feedPost {
+    padding: 19px 16px;
+    border-radius: 18px;
+  }
+  .quietFeed {
+    padding-inline: 21px;
+  }
+  .quietFeed .actions {
+    justify-content: center;
+  }
+  .sectionHead .tabs {
+    max-width: 100%;
+  }
+  .catalogSection > .sectionHead {
+    align-items: flex-start;
+  }
+  .catalogSection > .sectionHead .actions {
+    gap: 8px;
+    max-width: 100%;
+  }
+  .catalogSection > .sectionHead .pill {
+    padding-inline: 11px;
+  }
+  .distribution {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .noScores {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    justify-items: start;
+  }
+  .noScores p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 540px) {
+  .pinBlock .invite,
+  .invite {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    min-height: 0;
+    gap: 24px;
+    padding: 26px 19px;
+  }
+  .artStack {
+    height: clamp(125px, 35vw, 158px);
+    width: 100%;
+  }
+  .pinBlock .artStack img,
+  .artStack img {
+    width: clamp(74px, 20vw, 94px);
+    border-radius: 9px;
+  }
+  .invite p {
+    margin: 11px auto 18px;
+  }
+  .invite h2 {
+    margin: auto;
+    max-width: 15em;
+  }
+  .invite .solid,
+  .quietFeed .solid {
+    font-size: 14px;
+    min-height: 43px;
+  }
+  .invite .artStack img:nth-child(2) {
+    transform: translateY(-2%);
+  }
+  .sectionHead .actions {
+    flex-wrap: wrap;
+  }
+  .pinBlock .head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 413px) {
+  .personalSection > .sectionLinks a span {
+    display: none;
+  }
+  .identityActions .profileSettings span {
+    display: none;
+  }
+  .identityActions .profileSettings {
+    padding: 10px;
+  }
+  .identity .identityActions:has(.profileSettings:only-child) {
+    margin-left: auto;
+  }
+  .identity:has(.profileSettings:only-child) .identityMain {
+    width: calc(100% - 58px);
+  }
+  .libraryHeader .sectionLinks a {
+    font-size: 13px;
+  }
+  .sectionHead h1 {
+    font-size: clamp(21px, 6.2vw, 26px);
+  }
+  .feedPage .sectionHead .pill {
+    font-size: 12px;
+  }
+  .catalogSection > .sectionHead .actions {
+    gap: 7px;
+  }
+  .catalogSection > .sectionHead .pill {
+    padding-inline: 9px;
+  }
+  header .accountbtn {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 358px) {
+  header .tools {
+    gap: 4px;
+  }
+  header .logo {
+    font-size: 18px;
+  }
+  header nav button {
+    font-size: 9.8px;
+  }
+  .libraryHeader .sectionLinks a {
+    padding: 8px 9px;
+  }
+  .personalSection > .sectionLinks a,
+  .feedFilters .sectionLinks a {
+    font-size: 11.5px;
+  }
+  .personalSection > .sectionLinks,
+  .feedFilters .sectionLinks {
+    gap: 6px;
+  }
+  .catalogSection .sectionHead .actions {
+    flex-wrap: wrap;
+  }
+  .personalTools select {
+    flex-basis: 100%;
+  }
+}
+
+#toast:has(.undoEpisode) {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 94vw;
+  padding: 6px 16px;
+  box-shadow: 0 6px 24px #0006;
+}
+.undoEpisode {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 10px 0;
+}
+.myReviewLink {
+  margin-top: 16px;
+}
+.myReviewLink .text {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.myReviewLink svg {
+  width: 16px;
+  height: 16px;
+}
+.pinBlock .card :is(.save, .posterTools, .personalTag, .row) {
+  display: none;
+}

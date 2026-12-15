@@ -1,0 +1,193 @@
+/* Title and progress stay outside the key art. */
+#trends .poster:after,
+.rankedList > .card .poster:before {
+  content: none;
+}
+#trends .cardlink .name::before,
+.rankedList > .card .name::before {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: -0.02em;
+  margin-right: 0.46em;
+}
+#trends .cardlink .name::before {
+  content: counter(rank, decimal-leading-zero);
+}
+.rankedList > .card .name::before {
+  content: counter(rank, decimal-leading-zero);
+}
+.cardlink .poster img,
+.tasteposter img {
+  image-rendering: auto;
+  display: block;
+}
+.cardlink:hover .poster img,
+.poster:hover img {
+  transform: none;
+  filter: none;
+}
+.cardlink .poster {
+  outline: 1px solid #ffffff0f;
+  outline-offset: -1px;
+  transition: outline-color 0.18s;
+}
+.cardlink:hover .poster {
+  outline: 2px solid #ff9bccab;
+  outline-offset: -2px;
+}
+.card .save {
+  background: #121216b8;
+  backdrop-filter: blur(8px);
+}
+.showhead .posterButton {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  align-self: start;
+}
+.posterButton img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+.posterButton > span:not(.fallback) {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  background: #101014aa;
+  backdrop-filter: blur(5px);
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  color: white;
+}
+.posterButton svg {
+  width: 17px;
+}
+#posterView {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: #09080bd4;
+  backdrop-filter: blur(12px);
+  padding: 0;
+  overflow: hidden;
+}
+#posterView[open] {
+  display: grid;
+  place-items: center;
+}
+#posterView::backdrop {
+  background: #0504098a;
+}
+#posterView .displayPoster {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  cursor: zoom-out;
+  padding: 0;
+}
+#posterView img {
+  display: block;
+  max-height: 94dvh;
+  max-width: 96vw;
+  height: auto;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 64px #0008;
+  object-fit: contain;
+}
+#posterView .dismissPoster {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 2;
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  color: white;
+  background: #15151ada;
+  border: 1px solid #ffffff38;
+}
+.dismissPoster svg {
+  width: 23px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (min-width: 691px) {
+  .showbody .showhead {
+    grid-template-columns: 151px minmax(0, 1fr);
+  }
+  .showbody .showhead h2 {
+    font-size: clamp(23px, 2.4vw, 34px);
+  }
+}
+@media (max-width: 690px) {
+  .showbody .showhead {
+    grid-template-columns: clamp(84px, 24vw, 126px) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .posterButton > span:not(.fallback) {
+    height: 25px;
+    width: 25px;
+    right: 5px;
+    top: 5px;
+  }
+  .showbody .showhead .showactions {
+    gap: 7px;
+  }
+  .showbody .showhead .showactions .circle {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .posterButton > span:not(.fallback) {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .posterButton:hover > span,
+  .posterButton:focus-visible > span {
+    opacity: 1;
+  }
+}
+.detailStatus {
+  font-size: 0.92em;
+  color: var(--fade);
+  margin: 14px 0;
+}
+.tastegrid .quickscore {
+  font-variant-numeric: tabular-nums;
+  padding-inline: 8px 22px;
+  font-size: 13px;
+  width: 100%;
+}
+@media (max-width: 530px) {
+  .tastegrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tastegrid .quickscore {
+    font-size: 12px;
+  }
+}
