@@ -1,3 +1,6 @@
+function isEnglish() {
+  return document.documentElement?.lang === "en";
+}
 // The same person and show index powers global search, details and the library.
 const duties = {
   direct: "Режиссёр",
@@ -83,6 +86,19 @@ function scoreMatch(values, query, loose = false) {
   let best = 0;
   for (const v of values) {
     if (!v) continue;
+    if (query.length === 1) {
+      best = Math.max(
+        best,
+        v === query
+          ? 100
+          : v.startsWith(query)
+            ? 90
+            : v.includes(" " + query)
+              ? 70
+              : 0,
+      );
+      continue;
+    }
     const flat = v.replaceAll(" ", "");
     const score =
       flat === compressed
@@ -132,7 +148,7 @@ function roleText(roles) {
   ].join(" · ");
 }
 function nameOf(id) {
-  return performers[id]?.[2] || performers[id]?.[0] || "";
+  return (!isEnglish() && performers[id]?.[2]) || performers[id]?.[0] || "";
 }
 function indexes(entries = Object.entries(credits)) {
   for (const [id, cast] of entries) {
@@ -166,6 +182,17 @@ function titleData(a) {
       [
         a.n,
         a.o,
+        ...(a.aliases || []),
+        ...(a.i === "tt33362589"
+          ? [
+              "Я люблю ЛА",
+              "Ай лав ЛА",
+              "I Love L.A.",
+              "Люблю Лос-Анджелес",
+              "I Love LA 2025",
+              "I Love LA (2025)",
+            ]
+          : []),
         ...(a.i === "tt8014982" ? ["тело"] : []),
         ...(a.i === "tt0411008" ? ["лост"] : []),
       ].map(cleanText),
@@ -376,7 +403,7 @@ function actorPage() {
     "</div></section>" +
     (colleagues.length
       ? '<section class="faces"><div class="head"><h2>Работали вместе</h2></div><div class="talentRail">' +
-        colleagues.map(({ k, id }) => personCard(k, db[id].n)).join("") +
+        colleagues.map(({ k, id }) => personCard(k, titleOf(db[id]))).join("") +
         "</div></section>"
       : "");
 }
@@ -596,19 +623,13 @@ function readSearch() {
 }
 function findPage() {
   M.innerHTML =
-    '<section class="discover"><div class="lookup">' +
-    icon("search") +
-    '<input autocomplete="off" type="search" id="search" aria-label="Поиск по Эпизоду" maxlength="100" placeholder="Сериал, имя, подборка или зритель" value="' +
-    esc(discovery.term) +
-    '">' +
-    btn("erase", icon("x"), "circle", "Очистить запрос") +
-    '</div><div class="findtabs" id="findtabs"></div><div id="findroles"></div><div id="found" aria-live="polite"></div></section>';
+    '<section class="discover"><div class="findtabs" id="findtabs"></div><div id="findroles"></div><div id="found" aria-live="polite"></div></section>';
   renderSearch();
 }
 function showMatch(id) {
   const a = db[id];
   const subtitle = [
-    a.o !== a.n ? a.o : "",
+    !isEnglish() && a.o !== a.n ? a.o : "",
     a.y,
     type(a),
     a.r ? "IMDb " + a.r : "",
@@ -627,7 +648,9 @@ function showMatch(id) {
         "</b><small>" +
         esc(subtitle) +
         "</small>" +
-        (a.d ? '<span class="matchDesc">' + esc(a.d) + "</span>" : "") +
+        (a.d || a.dRu || plotPairs[id]
+          ? '<span class="matchDesc">' + descriptionFor(a) + "</span>"
+          : "") +
         "</span>",
       "workLink",
     ) +
@@ -659,6 +682,7 @@ function renderSearch() {
       series: "Название, актёр или режиссёр",
       reviews: "Сериал, автор или текст рецензии",
     }[tab] || "Сериал, имя, подборка или зритель";
+  scheduleSearch(query, request);
   const local = matchCatalog();
   discovery.local = local;
   $(".lookup .circle").hidden = !term;
@@ -909,7 +933,7 @@ async function remoteGroup(k, request, offset) {
   }
 }
 function updateSearch() {
-  history.replaceState(null, "", searchUrl());
+  history.replaceState(history.state, "", searchUrl());
   renderSearch();
 }
 document.addEventListener("input", (event) => {
@@ -925,7 +949,7 @@ document.addEventListener("keydown", (event) => {
     if (discovery.term) {
       event.preventDefault();
       $('[data-a="erase"]').click();
-    } else go("home");
+    } else endSearch();
   }
   if (
     event.target.id === "search" &&

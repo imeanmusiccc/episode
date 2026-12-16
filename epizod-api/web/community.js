@@ -7,6 +7,10 @@ async function communityData(params) {
   return res.json();
 }
 function badge(p) {
+  if (p.avatar)
+    return (
+      '<span class="viewerBadge">' + photoImage(p.avatar, p.id) + "</span>"
+    );
   return (
     '<span class="viewerBadge" style="--h:' +
     (parseInt(p.id.slice(0, 4), 16) % 360) +
@@ -54,7 +58,7 @@ function visitorActions() {
     )
   );
 }
-function setupVisibility() {
+function setupVisibility(selectWorks = false) {
   if (!cloud.authenticated) return;
   const prefs = U.community || {};
   const reviews = Object.entries(U.rev).filter(([id]) => /^tt\d+$/.test(id));
@@ -77,7 +81,7 @@ function setupVisibility() {
                 '" ' +
                 (r.published ? "checked" : "") +
                 ">" +
-                esc(db[id]?.n || id) +
+                esc(titleOf(db[id]) || id) +
                 "</label>",
             )
             .join("")
@@ -108,6 +112,30 @@ function setupVisibility() {
       '</div><p role="status"></p></form>',
   );
   const form = $("#visibilityForm");
+  if (U.avatar)
+    form
+      .querySelector('label:has([name="shareFavorites"])')
+      .insertAdjacentHTML(
+        "beforebegin",
+        '<label><input type="checkbox" name="showPhoto" ' +
+          (prefs.showPhoto ? "checked" : "") +
+          "> Показывать фото в профиле</label>",
+      );
+  const choose = form.querySelector('label:has([name="shareFavorites"])');
+  choose.insertAdjacentHTML(
+    "beforebegin",
+    '<button type="button" class="text chooseWorks">Выбрать топ-4, рецензии и подборки</button>',
+  );
+  form.querySelector(".chooseWorks").onclick = () => {
+    form
+      .querySelectorAll(
+        '[name="shareFavorites"],[name="list"]:enabled,[name="share"]',
+      )
+      .forEach((x) => (x.checked = true));
+    form.querySelector(".chooseWorks").textContent =
+      "✓ Выбрано · проверь и сохрани";
+  };
+  if (selectWorks) form.querySelector(".chooseWorks").click();
   form.onsubmit = async (e) => {
     e.preventDefault();
     const data = new FormData(form),
@@ -120,7 +148,9 @@ function setupVisibility() {
     }
     form.querySelectorAll("button").forEach((b) => (b.disabled = true));
     U.community = {
+      ...prefs,
       visible,
+      showPhoto: data.has("showPhoto"),
       alias,
       ratings: data.has("ratings"),
       bio: String(data.get("bio") || "").trim(),
@@ -143,7 +173,8 @@ function setupVisibility() {
       return;
     }
     D.close();
-    draw();
+    if (page === "visitor" && !visible) go("profile");
+    else draw();
     note(visible ? "Профиль открыт" : "Профиль скрыт");
   };
 }
@@ -164,7 +195,10 @@ async function visitorPage() {
     '<div id="visitor">Загрузка профиля…</div></section>';
   const box = $("#visitor");
   try {
+    const own = id === cloud.publicId;
+    if (own) await flushCommunity();
     const p = await communityData({ id });
+    if (!box.isConnected) return;
     publicTitles(p.titles);
     const lists = p.lists || [];
     const entries = Object.entries(p.ratings),
@@ -178,7 +212,7 @@ async function visitorPage() {
           "</p>"
         : "";
     function series(i) {
-      const title = esc(db[i]?.n || p.titles[i] || i);
+      const title = esc(titleOf(db[i]) || p.titles[i] || i);
       return db[i]
         ? btn(
             "detail:" + i,
@@ -221,7 +255,26 @@ async function visitorPage() {
             "/10</b></div>",
         );
     }
+    const hiddenWorks =
+      own &&
+      ((U.topFour?.length && !U.community?.shareFavorites) ||
+        U.lists.some((x) => x.items.length && !x.published) ||
+        Object.values(U.rev).some((x) => x.t && !x.published));
     box.innerHTML =
+      (own
+        ? '<div class="previewRibbon"><div><b>Как видят другие</b><p>' +
+          (!communitySynced()
+            ? "Сохранение не завершено. Здесь последняя версия с сервера."
+            : hiddenWorks
+              ? "Часть материалов видна только тебе. Выбери, что показать в профиле."
+              : "Здесь только то, что ты разрешил показать.") +
+          "</p></div><div>" +
+          (hiddenWorks
+            ? btn("selectWorks", "Выбрать материалы", "pill solid")
+            : "") +
+          btn("visibility", "Видимость", "pill outline") +
+          "</div></div>"
+        : "") +
       '<div class="viewerHead">' +
       badge(p) +
       "<h1>" +
@@ -358,6 +411,7 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const [action, value] = b.dataset.a.split(":");
   if (action === "visibility") setupVisibility();
+  if (action === "selectWorks") setupVisibility(true);
 
   if (action === "moreopinions") opinions(+value);
   if (action === "shareviewer") {
@@ -376,7 +430,7 @@ document.addEventListener("click", async (e) => {
   if (action === "viewtab") {
     $("#texts").hidden = value !== "texts";
     $("#rates").hidden = value !== "rates";
-    $("#publicLists").hidden = value !== "publicLists";
+    if ($("#publicLists")) $("#publicLists").hidden = value !== "publicLists";
     document
       .querySelectorAll(".viewerTabs button")
       .forEach(

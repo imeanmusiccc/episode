@@ -42,6 +42,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const legacyThumb = /^\/img\/(tt\d+)\.webp$/.exec(path)?.[1];
+    if (legacyThumb && artwork[legacyThumb])
+      return posterAsset(
+        request,
+        env,
+        "/thumbs/" + artwork[legacyThumb][0].split(".")[0] + ".webp",
+      );
     if (path.startsWith("/art/") || path.startsWith("/thumbs/"))
       return posterAsset(request, env, path);
     if (!["GET", "HEAD"].includes(request.method)) {
@@ -59,7 +66,12 @@ export default {
           .toLowerCase() !== "application/json"
       )
         return respond({ error: "origin" }, 403);
-      const limit = path === "/api/profile" ? 6000000 : 40000;
+      const limit =
+        path === "/api/profile"
+          ? 6000000
+          : path === "/api/avatar"
+            ? 120000
+            : 40000;
       if (Number(request.headers.get("Content-Length")) > limit)
         return respond({ error: "size" }, 413);
     }
@@ -121,6 +133,13 @@ export default {
         return respond({ error: "unavailable" }, 503);
       }
     }
+    if (path === "/api/avatar") {
+      try {
+        return await avatarApi(request, env);
+      } catch {
+        return respond({}, 400);
+      }
+    }
     if (path === "/api/profile") {
       try {
         return await profileApi(request, env);
@@ -141,7 +160,17 @@ export default {
     if (!Object.hasOwn(assets, key))
       return new Response("Not found", { status: 404 });
     const extension = key.split(".").pop();
-    let body = request.method === "HEAD" ? null : decodeAsset(assets[key]);
+    const en = /(?:^|;\s*)ep_language=en(?:;|$)/.test(
+      request.headers.get("cookie") || "",
+    );
+    let body =
+      request.method === "HEAD"
+        ? null
+        : key === "/epizod.js"
+          ? (en ? sources.map((s, i) => localized[i] ?? s) : sources).join(
+              "\n;\n",
+            )
+          : decodeAsset((en && englishAssets[key]) || assets[key]);
     if (body && showAccess && signedIn) {
       body = new TextDecoder()
         .decode(body)

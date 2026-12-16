@@ -23,6 +23,7 @@ function primaryNav() {
   return (
     '<nav aria-label="Основное меню">' +
     Object.entries(pages)
+      .filter(([id]) => id !== "profile")
       .map(
         ([v, name]) =>
           '<button data-a="go:' +
@@ -176,7 +177,7 @@ function watchingRow(id) {
   const key = "Сезон " + s + " · Серия " + n;
   return (
     '<article class="watchingRow">' +
-    btn("detail:" + id, posterTag(id, true), "watchingImage", a.n) +
+    btn("detail:" + id, posterTag(id, true), "watchingImage", titleOf(a)) +
     '<div class="watchingInfo">' +
     btn("detail:" + id, fmt(a), "personalTitle") +
     "<p>" +
@@ -322,7 +323,7 @@ function myReviewRow([id, r]) {
     shared = r.published && cloud.publicId;
   return (
     '<article class="reviewEntry">' +
-    btn("detail:" + id, posterTag(id, true), "watchingImage", a.n) +
+    btn("detail:" + id, posterTag(id, true), "watchingImage", titleOf(a)) +
     '<div><div class="reviewEntryHead">' +
     btn("readmine:" + id, fmt(a), "personalTitle") +
     stars(U.rate[id]) +
@@ -340,8 +341,10 @@ function myReviewRow([id, r]) {
 function profileHeader(ratings, reviewCount) {
   const visible = !!cloud.publicId;
   const uname = cloud.authenticated
-    ? U.name
-    : U.name === "Мой профиль"
+    ? U.name === defaultNames[0]
+      ? "Мой профиль"
+      : U.name
+    : !U.name || defaultNames.includes(U.name)
       ? "Гость"
       : U.name;
   const tabs = [
@@ -351,9 +354,9 @@ function profileHeader(ratings, reviewCount) {
     ["lists", "Подборки", "#profile/lists", U.lists.length],
   ];
   return (
-    '<div class="identity"><div class="identityMain"><div class="identityBadge" aria-hidden="true">' +
-    icon("face") +
-    "</div><div><h1>" +
+    '<div class="identity"><div class="identityMain">' +
+    avatarControl(true) +
+    "<div><h1>" +
     esc(uname) +
     '</h1><div class="identityDesc">' +
     (cloud.authenticated
@@ -383,7 +386,12 @@ function profileHeader(ratings, reviewCount) {
           "pill outline profileSettings",
           "Настройки профиля",
         )
-      : "") +
+      : btn(
+          "settings",
+          icon("controls"),
+          "pill outline profileSettings",
+          "Настройки профиля",
+        )) +
     "</div></div>" +
     sectionLinks(tabs, profileView, "Мой профиль")
   );
@@ -542,6 +550,12 @@ function profile() {
   profileContent();
 }
 function settingsPanel() {
+  if (!cloud.authenticated)
+    return open(
+      '<div class="settingsPanel"><h2>Настройки</h2>' +
+        languageControl() +
+        "</div>",
+    );
   open(
     '<div class="settingsPanel"><h2>Настройки профиля</h2><div class="settingsRow"><b>' +
       esc(U.name) +
@@ -556,6 +570,14 @@ function settingsPanel() {
         "text",
       ) +
       "</div>" +
+      (cloud.authenticated
+        ? btn(
+            "photoEdit",
+            U.avatar ? "Изменить фото" : "Загрузить фото",
+            "text photoAction",
+          )
+        : "") +
+      languageControl() +
       accountPanel() +
       "</div>",
   );

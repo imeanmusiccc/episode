@@ -1,4 +1,5 @@
 function plural(n, one, few, many) {
+  if (document.documentElement?.lang === "en") return n === 1 ? one : many;
   return n % 10 === 1 && n % 100 !== 11
     ? one
     : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)

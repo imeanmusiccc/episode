@@ -23,7 +23,7 @@ function showSummary(a) {
   const stats = [
     a.y,
     type(a),
-    a.m,
+    runtimeText(a),
     ...a.g.slice(0, 2).map((g) => genre[g] || g),
   ].filter(Boolean);
   return (
@@ -78,7 +78,7 @@ function overview(a) {
     btn("showtab:review", "Рецензии зрителей", "text audienceLink") +
     "</div>" +
     '<div class="synopsis"><p>' +
-    esc(a.d) +
+    descriptionFor(a) +
     "</p>" +
     detailStatus(a) +
     castPreview(a) +
@@ -294,6 +294,7 @@ function detail(i, reset = true) {
   );
   renderPanel();
   if (needsDetails(a)) loadTitle(i);
+  else if (reset) localizeSavedTitle(a);
 }
 function updateEpisode(n, scroll = false) {
   const previous = $("#episode-" + n);

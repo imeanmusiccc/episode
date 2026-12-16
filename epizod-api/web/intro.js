@@ -45,7 +45,9 @@ function tasteScore(id) {
   ).join("");
   return `${selected ? '<select class="quickscore" data-intro-score="' + id + '" aria-label="Оценка сериала ' + fmt(show) + '"><option value="0">Без оценки</option>' + options + "</select>" : "<small>" + esc(show.y) + " · " + type(show) + "</small>"}`;
 }
-function choices() {
+let tasteLimit = 60;
+function choices(more = false) {
+  if (!more) tasteLimit = 60;
   const query = $("#pquery").value.trim();
   const known = ids([
     30, 31, 12, 34, 11, 0, 35, 3, 33, 14, 9, 17, 2, 8, 1, 19, 4, 10, 5, 39,
@@ -53,8 +55,10 @@ function choices() {
   const list = introFilter
     ? [...introPicks]
     : [...new Set([...known, ...items().map((a) => a.i)])];
+  const matches = pickerResults(list, query);
   $("#choices").innerHTML =
-    pickerResults(list, query)
+    matches
+      .slice(0, tasteLimit)
       .map((id) => "<article>" + tasteItem(id) + "</article>")
       .join("") ||
     '<p class="sub">' +
@@ -62,6 +66,11 @@ function choices() {
         ? "Выбери сериал на вкладке «Все»."
         : "Попробуй другое название.") +
       "</p>";
+  if (matches.length > tasteLimit)
+    $("#choices").insertAdjacentHTML(
+      "beforeend",
+      btn("intro-more", "Показать ещё", "pill outline tasteMore"),
+    );
   updateTotal();
 }
 function finishTaste() {
@@ -91,6 +100,11 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-a]");
   if (!button) return;
   const [action, id] = button.dataset.a.split(":");
+  if (action === "intro-more") {
+    tasteLimit += 60;
+    choices(true);
+    return;
+  }
   if (action === "importGuest") {
     importGuest();
     U.seen.forEach((i) => introPicks.add(i));

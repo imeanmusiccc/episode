@@ -107,6 +107,28 @@ async function tvCatalog(request) {
       details = true;
     } else return respond({}, 400);
     const results = rows.map((s) => catalogRecord(s, details)).filter(Boolean);
+    // Only the provider's public synopsis goes to translation. Never send viewer text.
+    if (details && q.get("translate") === "ru" && results[0]?.d) {
+      try {
+        const r = await fetch(
+          "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q=" +
+            encodeURIComponent(results[0].d),
+          {
+            signal: AbortSignal.timeout(3200),
+            cf: { cacheTtl: 604800, cacheEverything: true },
+          },
+        );
+        if (r.ok) {
+          const ru = (await r.json())[0]
+            .map((row) => row[0])
+            .join("")
+            .slice(0, 1800);
+          if (/[а-яё]{2}/i.test(ru)) results[0].dRu = ru;
+        }
+      } catch {
+        /* Episode data is independent of synopsis availability. */
+      }
+    }
     return Response.json(
       { results },
       { headers: { "Cache-Control": "public,max-age=3600" } },

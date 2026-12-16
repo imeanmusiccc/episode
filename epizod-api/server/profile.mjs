@@ -147,3 +147,86 @@ export async function profileApi(request, env) {
       })
     : respond({ error: "conflict" }, 409);
 }
+
+async function avatarApi(request, env) {
+  const q = new URL(request.url).searchParams;
+  if (!env.BUCKET) return respond({}, 503);
+  const reading = request.method === "GET" || request.method === "HEAD";
+  const id = q.get("id"),
+    version = q.get("v");
+  let owner;
+  if (reading && id) {
+    if (!/^[a-f0-9]{32}$/.test(id) || !/^[a-f0-9]{32}$/.test(version))
+      return respond({}, 404);
+    const row = await env.DB.prepare(
+      "SELECT owner FROM profiles WHERE public_id=? AND json_extract(publication,'$.avatar')=?",
+    )
+      .bind(id, version)
+      .first();
+    if (!row) return respond({}, 404);
+    owner = row.owner;
+  } else {
+    owner = (await identityFor(request, env)).identity;
+    if (!owner) return respond({}, 401);
+  }
+  const key = "faces/" + (await digest(owner)) + ".jpg";
+  if (reading) {
+    const object = await env.BUCKET.get(key);
+    if (!object || version !== object.customMetadata?.version)
+      return respond({}, 404);
+    return new Response(request.method === "HEAD" ? null : object.body, {
+      headers: {
+        "Content-Type": "image/jpeg",
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+      },
+    });
+  }
+  if (request.method !== "POST") return respond({}, 405);
+  const limited = await quota(env, "photo", owner, 20);
+  if (limited) return limited;
+  const data = await request.json();
+  if (data.remove === true) {
+    await env.BUCKET.delete(key);
+    return respond({ avatar: "" });
+  }
+  const raw = data.jpeg;
+  if (
+    typeof raw !== "string" ||
+    raw.length > 115000 ||
+    !/^[a-zA-Z0-9+/]+=*$/.test(raw)
+  )
+    return respond({}, 400);
+  const bytes = decodeAsset(raw);
+  if (
+    bytes[0] !== 255 ||
+    bytes[1] !== 216 ||
+    bytes.at(-2) !== 255 ||
+    bytes.at(-1) !== 217
+  )
+    return respond({}, 400);
+  // Only accept the 288px baseline/progressive thumbnail produced by our canvas.
+  let frame = false;
+  for (let offset = 2; offset + 9 < bytes.length && bytes[offset] === 255;) {
+    const code = bytes[offset + 1],
+      len = bytes[offset + 2] * 256 + bytes[offset + 3];
+    if (len < 2 || offset + len + 2 > bytes.length) break;
+    if ([192, 194].includes(code)) {
+      frame =
+        bytes[offset + 5] * 256 + bytes[offset + 6] === 288 &&
+        bytes[offset + 7] * 256 + bytes[offset + 8] === 288;
+      break;
+    }
+    if (code === 218) break;
+    offset += 2 + len;
+  }
+  if (!frame) return respond({}, 400);
+  const avatar = randomHex(16);
+  await env.BUCKET.put(key, bytes, {
+    customMetadata: { version: avatar },
+    httpMetadata: { contentType: "image/jpeg" },
+  });
+  return respond({ avatar });
+}

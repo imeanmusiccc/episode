@@ -1,7 +1,13 @@
 import { createServer } from "node:http";
 import { previewDatabase } from "./preview-db.mjs";
 import { statSync, readFileSync } from "node:fs";
+const photos = new Map();
 const env = {
+  BUCKET: {
+    get: (key) => photos.get(key),
+    put: (key, body, options) => photos.set(key, { ...options, body }),
+    delete: (key) => photos.delete(key),
+  },
   EP_PASSWORD_KEY: crypto.randomUUID(),
   DB: previewDatabase(),
   ASSETS: {

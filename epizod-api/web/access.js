@@ -255,3 +255,8 @@ form.onsubmit = async (e) => {
     submit.textContent = original;
   }
 };
+document.querySelector("#entryLanguage")?.addEventListener("click",()=>{
+ const lang=document.documentElement.lang==="en"?"ru":"en";
+ document.cookie="ep_language="+lang+"; Path=/; Max-Age=31536000; SameSite=Lax";
+ location.reload();
+});

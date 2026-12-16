@@ -415,11 +415,11 @@ function showTonight(minutes, reroll = false) {
       '"><div><small>Одна серия на вечер</small><h2>' +
       fmt(a) +
       '</h2><p class="pad">' +
-      esc(a.m) +
+      esc(runtimeText(a)) +
       " · " +
       esc(a.y) +
       "</p><p>" +
-      esc(a.d) +
+      descriptionFor(a) +
       '</p><div class="actions pad">' +
       btn("detail:" + a.i, "О сериале", "pill solid") +
       (pool.length > 1 || tonightPool.length > 1

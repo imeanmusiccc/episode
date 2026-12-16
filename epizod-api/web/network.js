@@ -183,7 +183,7 @@ function alertEntry(e) {
       : e.kind === "heart"
         ? "Новый лайк"
         : "Новый комментарий";
-  const target = e.listName || db[e.item]?.n || (e.item ? "Рецензия" : "");
+  const target = e.listName || titleOf(db[e.item]) || (e.item ? "Рецензия" : "");
   return (
     '<article class="feedPost alertItem">' +
     personLink(e, what + " · " + niceDate(e.time)) +

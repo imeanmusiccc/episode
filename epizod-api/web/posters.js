@@ -45,7 +45,7 @@ function posterButton(id) {
     posterTag(id, false, false) +
       '<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>',
     "posterButton",
-    "Увеличить постер «" + db[id].n + "»",
+    "Увеличить постер «" + titleOf(db[id]) + "»",
   );
 }
 function enlargePoster(id) {
@@ -58,7 +58,7 @@ function enlargePoster(id) {
     posterTag(id, false, false) +
     "</button>";
   const poster = panel.querySelector("img");
-  poster.alt = "Постер «" + db[id].n + "»";
+  poster.alt = "Постер «" + titleOf(db[id]) + "»";
   panel.setAttribute("aria-label", poster.alt);
   panel.showModal();
   if (artwork[id]?.[1]) {
@@ -126,7 +126,7 @@ document.addEventListener(
     }
     const span = document.createElement("span");
     span.className = "fallback";
-    span.textContent = db[id]?.n || el.alt || "Эпизод";
+    span.textContent = titleOf(db[id]) || el.alt || "Эпизод";
     el.replaceWith(span);
   },
   true,

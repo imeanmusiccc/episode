@@ -105,6 +105,7 @@ function publication(library, prev = null) {
   favorite.forEach(add);
   return JSON.stringify({
     ratedAt,
+    ...(options.showPhoto === true && /^[a-f0-9]{32}$/.test(library.avatar) ? {avatar:library.avatar} : {}),
     favorite,
     bio:
       typeof options.bio === "string" ? options.bio.trim().slice(0, 240) : "",
@@ -135,12 +136,14 @@ async function communityApi(request, env) {
       reviews,
       titles,
       lists = [],
+      avatar,
       favorite = [],
       bio = "",
     } = JSON.parse(row.publication);
     for (const review of Object.values(reviews)) delete review.search;
     return respond({
       id,
+      avatar,
       favorite,
       bio,
       name,
@@ -239,7 +242,7 @@ async function communityApi(request, env) {
     if (q.has("summary")) return respond({ stats });
   }
   const query = env.DB.prepare(
-    "SELECT public_id AS id,json_extract(publication,'$.name') AS name," +
+    "SELECT public_id AS id,json_extract(publication,'$.name') AS name,json_extract(publication,'$.avatar') AS avatar," +
       fields +
       " FROM profiles WHERE " +
       where +

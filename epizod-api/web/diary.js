@@ -171,7 +171,12 @@ function showSelector(mode) {
       mode +
       '"><div id="showMatches"></div>' +
       (pin
-        ? '<div class="pinFooter">' +
+        ? (cloud.publicId
+            ? '<label class="inlineChoice"><input type="checkbox" id="publishTop" ' +
+              (U.community?.shareFavorites ? "checked" : "") +
+              "> Показывать четвёрку в профиле</label>"
+            : "") +
+          '<div class="pinFooter">' +
           btn("keepPins", "Сохранить", "pill solid") +
           "</div>"
         : ""),
@@ -187,7 +192,7 @@ function renderTop() {
         "unpin:" + i,
         '<img alt="' + fmt(db[i]) + '" src="' + img(i) + '">' + icon("x"),
         "unpin",
-        "Убрать " + db[i].n,
+        "Убрать " + titleOf(db[i]),
       ),
     )
     .join("");
@@ -473,6 +478,8 @@ document.addEventListener("click", async (e) => {
   }
   if (action === "keepPins") {
     U.topFour = [...topDraft];
+    if ($("#publishTop") && U.community)
+      U.community.shareFavorites = $("#publishTop").checked;
     save();
     D.close();
   }

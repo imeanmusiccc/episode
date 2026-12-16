@@ -69,6 +69,14 @@ const genre = {
   War: "Военный",
   Sport: "Спорт",
   Western: "Вестерн",
+  Medical: "Медицина",
+  Espionage: "Шпионаж",
+  Supernatural: "Сверхъестественное",
+  Legal: "Юридический",
+  Nature: "Природа",
+  Food: "Еда",
+  Travel: "Путешествия",
+  Science: "Наука",
   "Film-Noir": "Нуар",
 };
 let U = JSON.parse(
@@ -128,7 +136,7 @@ const pages = {
     const n = Object.keys(a.e).length;
     return n ? n + " " + plural(n, "сезон", "сезона", "сезонов") : "Сериал";
   },
-  fmt = (a) => esc(a.n),
+  fmt = (a) => esc(titleOf(a)),
   img = (i, b = false) =>
     b && db[i]?.b ? "img/" + i + "b.webp" : posterUrl(i),
   ids = (l) => l.map(k).filter((i) => db[i]),
@@ -165,12 +173,7 @@ function header() {
     logo +
     primaryNav() +
     '<div class="tools">' +
-    btn(
-      "search",
-      icon("search") + "<span>Найти в Эпизоде</span><kbd>/</kbd>",
-      "search",
-      "Поиск",
-    ) +
+    searchControl() +
     btn(
       "log",
       icon("plus") + "<span>Запись</span>",
@@ -186,6 +189,7 @@ function header() {
             (page === "profile" && profileView === "alerts" ? " current" : ""),
         )
       : '<a class="pill accountbtn" href="/login">Войти</a>') +
+    avatarControl() +
     "</div>";
 }
 function open(html) {
@@ -322,7 +326,7 @@ function hero() {
   const media = [
     a.y,
     type(a),
-    a.m,
+    runtimeText(a),
     ...a.g.slice(0, 2).map((x) => genre[x] || x),
   ].filter(Boolean);
   const currentScore = U.rate[i];
@@ -345,7 +349,7 @@ function hero() {
     '<div class="meta">' +
     media.map((x) => "<span>" + esc(x) + "</span>").join("") +
     "</div><p>" +
-    esc(a.d) +
+    descriptionFor(a) +
     "</p>" +
     '<div class="actions">' +
     btn("detail:" + i, "О сериале", "pill solid") +
@@ -653,6 +657,10 @@ function flip(l, i) {
 }
 function draw() {
   header();
+  if (document.body.dataset.page !== page) {
+    M.classList.add("entering");
+    setTimeout(() => M.classList.remove("entering"), 320);
+  }
   document.body.dataset.page = page;
   if (page === "home") home();
   if (page === "catalog") catalog();
@@ -687,6 +695,9 @@ function go(p) {
 function listForm(add) {
   open(
     '<h2>Новая подборка</h2><input class="field pad" id="listname" maxlength="45" placeholder="Например, на выходные">' +
+      (Number(add) && cloud.publicId
+        ? '<label class="inlineChoice"><input type="checkbox" id="newPublic"> Показывать в профиле</label>'
+        : "") +
       btn("create:" + add, "Создать", "pill solid"),
   );
 }
@@ -702,7 +713,10 @@ function addList() {
               (x.published && U.community?.visible
                 ? " <small>Видно всем</small>"
                 : ""),
-            "listitem",
+            "listitem" + (x.items.includes(current) ? " inList" : ""),
+            (x.items.includes(current) ? "Убрать из «" : "Добавить в «") +
+              x.name +
+              "»",
           ),
         )
         .join("") +
@@ -761,7 +775,7 @@ document.addEventListener("keydown", (e) => {
     !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)
   ) {
     e.preventDefault();
-    $(".search").click();
+    $("#search")?.focus();
   }
 });
 D.addEventListener("click", (e) => {
@@ -833,16 +847,6 @@ document.addEventListener("click", (e) => {
         popularRender();
         $("#trends").scrollLeft = 0;
       } else catalog();
-      break;
-    case "search":
-      if (page !== "find") {
-        discovery.term = "";
-        discovery.tab = "all";
-        discovery.role = "any";
-        go("find");
-      }
-      $("#search").focus();
-      $("#search").select();
       break;
     case "reset":
       resetFilters();
@@ -955,25 +959,37 @@ document.addEventListener("click", (e) => {
     case "add":
       addList();
       break;
-    case "into":
-      if (U.lists[n].items.length === 1 && U.lists[n].items.includes(current))
-        U.lists[n].published = false;
-      flip(U.lists[n].items, current);
-      addList();
+    case "into": {
+      const list = U.lists[n];
+      if (!list) break;
+      const removed = list.items.includes(current);
+      if (removed && list.items.length === 1) list.published = false;
+      flip(list.items, current);
+      D.close();
+      visitCollection("mine-list", n);
+      note(
+        removed
+          ? "Сериал убран из подборки"
+          : "✓ Добавлено в «" + list.name + "»",
+      );
       break;
+    }
     case "create": {
       let name = $("#listname").value.trim();
       if (!name) {
         $("#listname").focus();
         break;
       }
-      U.lists.push({ name, items: n ? [current] : [] });
-      save();
-      if (n) addList();
-      else {
-        D.close();
-        visitCollection("mine-list", U.lists.length - 1);
+      const fresh = { name, items: n ? [current] : [] };
+      if ($("#newPublic")?.checked && n) {
+        fresh.published = true;
+        fresh.publicKey = crypto.randomUUID().replaceAll("-", "");
       }
+      U.lists.push(fresh);
+      save();
+      D.close();
+      visitCollection("mine-list", U.lists.length - 1);
+      note(n ? "✓ Сериал добавлен в новую подборку" : "Подборка создана");
       break;
     }
     case "delete":

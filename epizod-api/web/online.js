@@ -26,6 +26,7 @@ function indexCatalog() {
     }
     knownTitles.delete(i);
   }
+  if (typeof installExpansion === "function") installExpansion();
 }
 const missingDetails = new Set();
 function needsDetails(a) {
@@ -68,6 +69,8 @@ function addSeries(a) {
   ) {
     if (prior && !prior.placeholder) {
       if (prior.n && prior.n !== prior.o) a.n = prior.n;
+      if (prior.aliases) a.aliases = prior.aliases;
+      if (prior.dRu && !a.dRu) a.dRu = prior.dRu;
       if (prior.r) a.r = prior.r;
       if (!a.d && prior.d) a.d = prior.d;
       if (!Object.keys(a.e || {}).length && prior.e) a.e = prior.e;
@@ -138,7 +141,10 @@ async function loadTitle(i) {
   const pending =
     D.querySelector(".showbody") || D.querySelector("#loadingTitle");
   try {
-    const records = await tvLoad(a?.tv ? { id: a.tv } : { imdb: i });
+    const records = await tvLoad({
+      ...(a?.tv ? { id: a.tv } : { imdb: i }),
+      ...(!plotPairs[i]?.[0] ? { translate: "ru" } : {}),
+    });
     const record = records.find((r) => r.i === i);
     if (!record) throw Error();
     addSeries(record);
