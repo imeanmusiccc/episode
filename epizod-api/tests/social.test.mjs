@@ -31,7 +31,7 @@ function session(env, owner) {
   return call;
 }
 test("A recovery code is single-use, invalidates old sessions and cannot be reused after rotation", async () => {
-  const env = { DB: previewDatabase() },
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() },
     a = session(env),
     b = session(env);
   const user = {
@@ -42,7 +42,8 @@ test("A recovery code is single-use, invalidates old sessions and cannot be reus
   const first = await a("auth/register", user);
   assert.match(first.code, /^[a-f0-9]{32}$/);
   const orig = await a("profile");
-  const fresh = await a("auth/rotate", {});
+  await a("auth/rotate", {}, 401);
+  const fresh = await a("auth/rotate", { password: user.password });
   const next = { ...user, password: crypto.randomUUID() };
   await b("auth/recover", { ...next, code: first.code }, 401);
   const replacement = await b("auth/recover", { ...next, code: fresh.code });
@@ -86,7 +87,7 @@ async function publish(call, alias) {
   return { id: await save(), l, save };
 }
 test("Following, feed filtering, thread visibility and moderation work across separate profiles", async () => {
-  const env = { DB: previewDatabase() },
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() },
     a = session(env, "private-a"),
     b = session(env, "private-b"),
     c = session(env, "private-c"),
@@ -177,7 +178,7 @@ test("Following, feed filtering, thread visibility and moderation work across se
 });
 
 test("Nickname accounts can choose discoverability. Ratings and watch history are private by default.", async () => {
-  const env = { DB: previewDatabase() },
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() },
     privateCall = session(env),
     optIn = session(env),
     reader = session(env);
@@ -206,7 +207,7 @@ test("Nickname accounts can choose discoverability. Ratings and watch history ar
 });
 
 test("Audience histogram includes only published votes and updates after a rating is hidden", async () => {
-  const env = { DB: previewDatabase() },
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() },
     a = session(env, "first"),
     b = session(env, "second"),
     publicRead = session(env);
@@ -221,7 +222,7 @@ test("Audience histogram includes only published votes and updates after a ratin
 });
 
 test("Discovery feed excludes my activity and applies content filters with each mode", async () => {
-  const env = { DB: previewDatabase() },
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() },
     a = session(env, "private-a"),
     b = session(env, "private-b"),
     guest = session(env);

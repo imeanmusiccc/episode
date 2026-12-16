@@ -4,7 +4,7 @@ import { previewDatabase } from "../scripts/preview-db.mjs";
 import worker from "../dist/server/index.js";
 
 function portal() {
-  const env = { DB: previewDatabase() };
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() };
   let cookie = "";
   return async (path, body = null, headers = {}) => {
     const url = new URL(path, "https://ep.test");

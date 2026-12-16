@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { previewDatabase } from "./preview-db.mjs";
 import { statSync, readFileSync } from "node:fs";
 const env = {
+  EP_PASSWORD_KEY: crypto.randomUUID(),
   DB: previewDatabase(),
   ASSETS: {
     fetch(request) {

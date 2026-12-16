@@ -496,34 +496,90 @@ document.addEventListener("click", async (e) => {
         b.remove();
       }
     }
-    if (action === "newCode") {
-      open(
-        '<h2>Обновить резервный код?</h2><p class="pad">Старый код перестанет действовать. Сохрани новый в менеджере паролей.</p><div class="actions pad">' +
-          btn("rotateCode", "Получить новый код", "pill solid") +
-          btn("close", "Отмена", "pill outline") +
-          "</div>",
-      );
-    }
-    if (action === "rotateCode") {
-      b.disabled = true;
-      const response = await fetch("/api/auth/rotate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: "{}",
-      });
-      if (!response.ok) throw Error();
-      const { code } = await response.json();
-      open(
-        '<h2>Новый резервный код</h2><p class="pad">Он виден только сейчас. Сохрани его перед закрытием.</p><input class="field pad" readonly aria-label="Резервный код" value="' +
-          esc(code.match(/.{4}/g).join("-")) +
-          '">' +
-          btn("close", "Готово", "pill solid pad"),
-      );
-      D.querySelector("input").select();
-    }
+    if (action === "newCode" || action === "changePass")
+      securityDialog(action === "newCode");
   } catch {
     b.disabled = false;
     if (D.open) b.textContent = "Повторить";
     else note("Не удалось сохранить. Повтори попытку.");
   }
 });
+
+function securityDialog(rotate) {
+  const hasCode = cloud.provider === "nick";
+  open(
+    "<h2>" +
+      (rotate ? "Обновить резервный код" : "Сменить пароль") +
+      "</h2>" +
+      '<p class="pad">Другие сеансы входа по паролю завершатся.' +
+      (hasCode ? " Вместо старого резервного кода ты получишь новый." : "") +
+      '</p><form id="securityForm" method="post" class="pad">' +
+      '<label>Текущий пароль<input class="field pad" type="password" name="password" required autocomplete="current-password" maxlength="256"></label>' +
+      (rotate
+        ? ""
+        : '<label>Новый пароль<input class="field pad" type="password" name="nextPassword" placeholder="Не меньше 15 символов" required minlength="15" maxlength="256" autocomplete="new-password"></label>') +
+      '<p role="status" aria-live="polite"></p><button type="submit" class="pill solid pad">' +
+      (rotate ? "Получить новый код" : "Сменить пароль") +
+      "</button></form>",
+  );
+  const form = D.querySelector("#securityForm");
+  D.addEventListener("close", () => form.reset(), { once: true });
+  form.elements.password.focus();
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector("button");
+    const status = form.querySelector('[role="status"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = "Проверяем пароль…";
+    try {
+      const result = await fetch(
+        "/api/auth/" + (rotate ? "rotate" : "password"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        },
+      );
+      const data = await result.json();
+      if (!result.ok) {
+        status.textContent =
+          {
+            400: "Нужен другой пароль от 15 символов. Избегай простых повторов.",
+            401: "Проверь текущий пароль. Если сеанс истёк, войди снова.",
+            409: "Сеанс изменился. Войди снова.",
+            429: "Много попыток. Попробуй через 15 минут.",
+          }[result.status] || "Не удалось сохранить. Повтори попытку.";
+        return;
+      }
+      form.reset();
+      open(
+        "<h2>" +
+          (rotate ? "Новый резервный код" : "Пароль изменён") +
+          "</h2>" +
+          (data.code
+            ? '<p class="pad">Сохрани новый резервный код в менеджере паролей. Старый код больше не действует.</p><input class="field pad" readonly aria-label="Резервный код" value="' +
+              esc(data.code.match(/.{4}/g).join("-")) +
+              '">'
+            : "") +
+          '<p class="pad">Другие сеансы входа по паролю завершены.</p>' +
+          btn("close", "Готово", "pill solid pad"),
+      );
+      const codeField = D.querySelector("input");
+      if (codeField) {
+        codeField.select();
+        D.addEventListener(
+          "close",
+          () => {
+            codeField.value = "";
+          },
+          { once: true },
+        );
+      }
+    } catch {
+      status.textContent = "Проверь соединение и попробуй снова.";
+    } finally {
+      submit.disabled = false;
+    }
+  };
+}

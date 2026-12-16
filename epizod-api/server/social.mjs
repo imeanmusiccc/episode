@@ -36,6 +36,18 @@ async function socialApi(request, env) {
     }
     if (!input || typeof input !== "object") return respond({}, 400);
   }
+  if (write) {
+    const kind = input.action;
+    if (["comment", "follow", "heart"].includes(kind)) {
+      const limited = await quota(
+        env,
+        kind,
+        identity,
+        kind === "comment" ? 30 : kind === "follow" ? 60 : 150,
+      );
+      if (limited) return limited;
+    }
+  }
   const action = write ? input.action : q.get("action"),
     author = write ? input.author : q.get("author"),
     item = write ? input.item : q.get("item");

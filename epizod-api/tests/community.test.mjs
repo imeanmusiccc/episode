@@ -4,7 +4,7 @@ import { previewDatabase } from "../scripts/preview-db.mjs";
 import worker from "../dist/server/index.js";
 const key = "0123456789abcdef".repeat(2);
 function site() {
-  const env = { DB: previewDatabase() };
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() };
   async function api(path, owner, body) {
     const req = new Request("https://ep.test/api/" + path, {
       method: body ? "PUT" : "GET",
@@ -133,7 +133,7 @@ test("Different accounts have separate libraries and paginated public feeds", as
   }
 });
 test("Nickname sign-up, logout and return preserve the same account", async () => {
-  const env = { DB: previewDatabase() };
+  const env = { EP_PASSWORD_KEY: crypto.randomUUID(), DB: previewDatabase() };
   let cookie = "";
   const auth = {
     method: "nick",

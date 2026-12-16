@@ -58,8 +58,8 @@ $("#intro").textContent = begin
         : "";
 if ((signup && !begin) || recover) {
   field("password").autocomplete = "new-password";
-  field("password").minLength = 10;
-  field("password").placeholder = "Не меньше 10 символов";
+  field("password").minLength = 15;
+  field("password").placeholder = "Не меньше 15 символов";
 }
 if (recover) $("#pass>span").textContent = "Новый пароль";
 if ((signup && !begin) || recover) {
@@ -199,7 +199,10 @@ form.onsubmit = async (e) => {
     if (!res.ok) {
       statusText.textContent =
         {
-          400: "Проверь поля формы. Для ника подойдут буквы, цифры и знак _.",
+          400:
+            data.error === "password"
+              ? "Придумай пароль от 15 символов. Избегай повторов и простых последовательностей."
+              : "Проверь поля формы. Для ника подойдут буквы, цифры и знак _.",
           401: recover
             ? "Ник или резервный код не подошли."
             : "Проверь ник или почту и пароль.",

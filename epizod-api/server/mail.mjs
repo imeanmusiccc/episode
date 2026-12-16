@@ -18,16 +18,19 @@ async function mailApi(request,env,action){
   let input;try{input=JSON.parse(raw)}catch{return respond({error:'format'},400)}
   if(action==='confirm'||action==='reset'){
     if(!/^[a-f0-9]{64}$/.test(input.token||''))return respond({error:'link'},400);
+    const src = sourceKey(request);
+    const limited = await quota(env, "mail-token", src, src === "shared" ? 120 : 20);
+    if(limited) return limited;
     const hashed=await digest(input.token),now=Date.now();
     if(action==='confirm'){
       const change=await env.DB.prepare('UPDATE ep_accounts SET verified=1,verify_digest=NULL,verify_until=NULL WHERE verify_digest=? AND verify_until>?').bind(hashed,now).run();
       return respond({ok:!!change.meta.changes},change.meta.changes?200:410);
     }
     const password=input.password;
-    if(typeof password!=='string'||password.length<10||password.length>256)return respond({error:'password'},400);
+    if(!passwordAllowed(password))return respond({error:'password'},400);
     const account=await env.DB.prepare('SELECT id FROM ep_accounts WHERE reset_digest=? AND reset_until>?').bind(hashed,now).first();
     if(!account)return respond({error:'link'},410);
-    const salt=randomHex(16),verifier=await deriveVerifier(password,salt);
+    const salt=randomHex(16),verifier=await newVerifier(env,password,salt);
     const changes=await env.DB.batch([
       env.DB.prepare('DELETE FROM ep_sessions WHERE owner IN (SELECT id FROM ep_accounts WHERE reset_digest=? AND reset_until>?)').bind(hashed,now),
       env.DB.prepare('UPDATE ep_accounts SET salt=?,verifier=?,verified=1,reset_digest=NULL,reset_until=NULL,verify_digest=NULL,verify_until=NULL WHERE reset_digest=? AND reset_until>?').bind(salt,verifier,hashed,now)]);

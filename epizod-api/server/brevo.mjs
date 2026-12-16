@@ -23,7 +23,7 @@ async function setupBrevo(request,env){
   const user=request.headers.get('oai-authenticated-user-id');
   if(!user && request.method==='GET')return Response.redirect(portalOrigin+'/signin-with-chatgpt?return_to=%2Fsetup%2Fbrevo',302);
   if(!env.MAIL_SETTINGS_OWNER||env.MAIL_SETTINGS_OWNER!==user)return respond({error:'forbidden'},403);
-  if(request.method==='GET')return new Response(Uint8Array.from(atob(assets['/brevo.html']),c=>c.charCodeAt(0)),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
+  if(request.method==='GET')return new Response(Uint8Array.from(atob(assets['/brevo.html']),c=>c.charCodeAt(0)),{headers:{...pageHeaders,'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
   if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return respond({error:'origin'},403);
   const input=await request.json();const key=(input.key||'').trim(),sender=(input.sender||'').trim().toLowerCase();
   if(!key||key.length>500||!sender||sender.length>254)return respond({error:'format'},400);

@@ -197,6 +197,9 @@ function accountPanel() {
       esc(cloud.state) +
       "</span>" +
       btn("sync", "Синхронизировать", "text") +
+      (["nick", "email"].includes(cloud.provider)
+        ? btn("changePass", "Сменить пароль", "text")
+        : "") +
       (cloud.provider === "nick"
         ? btn("newCode", "Резервный код", "text")
         : "") +

@@ -1,7 +1,13 @@
 const respond = (data, status = 200) =>
   Response.json(data, {
     status,
-    headers: { "Cache-Control": "private, no-store", Vary: "Cookie" },
+    headers: {
+      "Cache-Control": "private, no-store",
+      Vary: "Cookie",
+      "X-Content-Type-Options": "nosniff",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "Referrer-Policy": "no-referrer",
+    },
   });
 
 async function identityFor(request, env) {
@@ -102,6 +108,8 @@ export async function profileApi(request, env) {
     )
   )
     return respond({ error: "profile" }, 400);
+  const limited = await quota(env, "profile", identity, 360);
+  if (limited) return limited;
   const serialized = JSON.stringify(library);
   const visible = publication(
       library,

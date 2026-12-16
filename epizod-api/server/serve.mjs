@@ -15,12 +15,54 @@ function decodeAsset(text) {
   for (let i = 0; i < bytes.length; i++) buffer[i] = bytes.charCodeAt(i);
   return buffer;
 }
+const pageHeaders = {
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "script-src 'self'",
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    "img-src 'self' data: blob: https://static.tvmaze.com https://images.metahub.space",
+    "connect-src 'self' https://v3-cinemeta.strem.io",
+    "base-uri 'none'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'none'",
+    "frame-src 'none'",
+  ].join("; "),
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Cross-Origin-Opener-Policy": "same-origin",
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path.startsWith("/art/") || path.startsWith("/thumbs/"))
       return posterAsset(request, env, path);
+    if (!["GET", "HEAD"].includes(request.method)) {
+      if (!path.startsWith("/api/") && path !== "/setup/brevo")
+        return respond({}, 405);
+      const site = request.headers.get("Sec-Fetch-Site");
+      const origin = request.headers.get("Origin");
+      if (
+        (site && site !== "same-origin") ||
+        (origin && origin !== url.origin) ||
+        request.headers
+          .get("Content-Type")
+          ?.split(";")[0]
+          .trim()
+          .toLowerCase() !== "application/json"
+      )
+        return respond({ error: "origin" }, 403);
+      const limit = path === "/api/profile" ? 6000000 : 40000;
+      if (Number(request.headers.get("Content-Length")) > limit)
+        return respond({ error: "size" }, 413);
+    }
     const root = path === "/" || path === "/index.html";
     const opening =
       root &&
@@ -60,6 +102,7 @@ export default {
       try {
         return await authApi(request, env, path.split("/").pop());
       } catch {
+        console.error("epizod_auth_unavailable");
         return respond({ error: "unavailable" }, 503);
       }
     }
@@ -106,6 +149,7 @@ export default {
     }
     return new Response(body, {
       headers: {
+        ...(extension === "html" ? pageHeaders : {}),
         "Content-Type": types[extension] || "application/octet-stream",
         "Cache-Control": ["webp", "png", "ttf"].includes(extension)
           ? "public, max-age=86400"
