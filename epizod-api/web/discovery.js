@@ -183,6 +183,7 @@ function titleData(a) {
         a.n,
         a.o,
         ...(a.aliases || []),
+        ...(a.y ? [a.n + " " + a.y, a.o + " " + a.y] : []),
         ...(a.i === "tt33362589"
           ? [
               "Я люблю ЛА",

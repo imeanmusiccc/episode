@@ -38,7 +38,19 @@ test("Both language bundles load with correct fingerprints and full local TV sea
       const report = runInNewContext(
         text.slice(0, text.lastIndexOf("startPortal();")) +
           ';indexCatalog();discovery.term="i love la";const top=matchCatalog().series[0]; const la=db[top];' +
-          "({total:items().length,top,poster:posterUrl(top),title:fmt(la),episodes:allEp(la).length,cast:la.c.length,summary:descriptionFor(la),home:pages.home," +
+          `const studio=db.tt23649128;
+          function first(term){discovery.term=term;return matchCatalog().series[0]}
+          const queries=["Киностудия","киностудия","Кино студия","The Studio","Киностудия (2025)","The Studio 2025"];
+          const studioResult={
+            first:queries.map(first),
+            inPicker:pickerResults(Object.keys(db),"киностудия")[0],
+            matches:matchesShow(studio,"киностудия"),
+            cast:filmography.get("11107").works.includes(studio.i),
+            episodes:allEp(studio).length, poster:posterUrl(studio.i),
+            title:fmt(studio),summary:descriptionFor(studio),
+            other:["Меломанка","Пингвин","Больница Питт"].map(first)
+          };` +
+          "({studioResult,total:items().length,top,poster:posterUrl(top),title:fmt(la),episodes:allEp(la).length,cast:la.c.length,summary:descriptionFor(la),home:pages.home," +
           "empty:extendedTitles.filter(([id])=>!/[а-яё]{2}/i.test(plotPairs[id][0])||!plotPairs[id][1]).length})",
         {
           document: doc,
@@ -58,6 +70,18 @@ test("Both language bundles load with correct fingerprints and full local TV sea
         },
       );
       assert.ok(report.total >= 4100);
+      const studio = report.studioResult;
+      assert.deepEqual([...studio.first], Array(6).fill("tt23649128"));
+      assert.deepEqual(
+        [...studio.other],
+        ["tt8577458", "tt15435876", "tt31938062"],
+      );
+      assert.equal(studio.inPicker, "tt23649128");
+      assert.ok(studio.matches && studio.cast);
+      assert.equal(studio.episodes, 10);
+      assert.match(studio.poster, /1424520.jpg/);
+      assert.equal(studio.title, lang === "en" ? "The Studio" : "Киностудия");
+      assert.match(studio.summary, lang === "en" ? /Matt/ : /Мэтт/);
       assert.equal(report.top, "tt33362589");
       assert.equal(report.episodes, 8);
       assert.equal(report.empty, 0);

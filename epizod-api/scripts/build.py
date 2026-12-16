@@ -13,6 +13,8 @@ translations=json.loads((root/'scripts/english.json').read_text())
 catalog=root/'catalog'
 snapshot=[r for f in sorted(catalog.glob('tv*.json')) for r in json.loads(f.read_text())]
 assert len(snapshot)==len({r[0] for r in snapshot})>=3850
+featured=[r for f in sorted(catalog.glob('featured-*.json')) for r in json.loads(f.read_text())]
+assert len({r['i'] for r in featured})==len(featured) and any(r['i']=='tt23649128' for r in featured)
 assets={}
 for path in sorted((root/'web').rglob('*')):
     if not path.is_file(): continue
@@ -20,6 +22,7 @@ for path in sorted((root/'web').rglob('*')):
     data=path.read_bytes()
     if path.name=='expansion.js':
         data=(data.decode().replace('/*CATALOG*/ []',compact(snapshot))
+              .replace('/*FEATURED*/ []',compact(featured))
               .replace('/*LOS_ANGELES*/ null',(catalog/'la.json').read_text().strip())
               .replace('/*LEGACY*/ {}',(catalog/'legacy.json').read_text().strip())).encode()
     if path.suffix=='.webp':
