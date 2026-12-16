@@ -59,9 +59,10 @@ $("#intro").textContent = begin
 if ((signup && !begin) || recover) {
   field("password").autocomplete = "new-password";
   field("password").minLength = 15;
+  field("password").title = "Используй уникальный пароль длиной от 15 символов";
   field("password").placeholder = "Не меньше 15 символов";
+  $("#pass>span").textContent = recover ? "Новый пароль · от 15 символов" : "Пароль · от 15 символов";
 }
-if (recover) $("#pass>span").textContent = "Новый пароль";
 if ((signup && !begin) || recover) {
   userInput.maxLength = 24;
   userInput.minLength = 3;

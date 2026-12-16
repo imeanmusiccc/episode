@@ -153,7 +153,7 @@ export default {
         "Content-Type": types[extension] || "application/octet-stream",
         "Cache-Control": ["webp", "png", "ttf"].includes(extension)
           ? "public, max-age=86400"
-          : ["css", "js"].includes(extension) && url.searchParams.has("v")
+          : extension === "css" && url.searchParams.has("v")
             ? "public, max-age=86400"
             : "no-store",
         "X-Content-Type-Options": "nosniff",

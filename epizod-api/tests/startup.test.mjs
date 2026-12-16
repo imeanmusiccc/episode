@@ -22,6 +22,7 @@ test("Each entry page serves a fresh document and references versioned files mat
     assert.equal(files.filter((f) => f.includes(".js")).length, 1);
     for (const url of files) {
       const asset = await get(url);
+      if (url.includes(".js")) assert.equal(asset.headers.get("cache-control"), "no-store");
       const content = await asset.text();
       const hash = createHash("sha256")
         .update(content)
